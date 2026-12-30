@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "name": "Fraud Rule Engine",
+      "path": "fraud-rule-engine"
+    },
+    {
+      "name": "Transaction Aggregation API",
+      "path": "transaction-aggregation-api"
+    },
+    {
+      "name": "Secure Statement Delivery",
+      "path": "secure-statement-delivery"
+    }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic"
+  }
+}

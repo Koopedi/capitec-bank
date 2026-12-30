@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Capitec APIs",
+    "description": "Local development requests for the fraud, transaction aggregation, and statement delivery APIs. Update the collection variables if your local configuration differs. Upload a PDF before creating a statement download link. The fraud and statement requests save returned IDs for subsequent requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "fraudBaseUrl", "value": "http://localhost:8080" },
+    { "key": "aggregationBaseUrl", "value": "http://localhost:8081" },
+    { "key": "statementBaseUrl", "value": "http://localhost:8082" },
+    { "key": "fraudUsername", "value": "fraud-api" },
+    { "key": "aggregationUsername", "value": "aggregation-api" },
+    { "key": "statementUsername", "value": "statement-api" },
+    { "key": "apiPassword", "value": "local-api-password" },
+    { "key": "customerId", "value": "customer-100" },
+    { "key": "accountId", "value": "account-100" },
+    { "key": "alertId", "value": "" },
+    { "key": "statementId", "value": "" },
+    { "key": "downloadUrl", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Fraud Rule Engine",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          { "key": "username", "value": "{{fraudUsername}}", "type": "string" },
+          { "key": "password", "value": "{{apiPassword}}", "type": "string" }
+        ]
+      },
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "auth": { "type": "noauth" }, "url": "{{fraudBaseUrl}}/actuator/health" }
+        },
+        {
+          "name": "Analyze Transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const result = pm.response.json();",
+                  "  if (result.alerts && result.alerts.length) pm.collectionVariables.set('alertId', result.alerts[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{fraudBaseUrl}}/api/v1/transactions/analyze",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"externalTransactionId\": \"sample-{{$guid}}\",\n  \"customerId\": \"{{customerId}}\",\n  \"accountId\": \"{{accountId}}\",\n  \"amount\": 12500.00,\n  \"currency\": \"ZAR\",\n  \"category\": \"TRANSFER\",\n  \"occurredAt\": \"{{$isoTimestamp}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "List Alerts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const result = pm.response.json();",
+                  "  if (result.content && result.content.length) pm.collectionVariables.set('alertId', result.content[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{fraudBaseUrl}}/api/v1/alerts?customerId={{customerId}}&page=0&size=20" }
+        },
+        {
+          "name": "Get Alert",
+          "request": {
+            "method": "GET",
+            "url": "{{fraudBaseUrl}}/api/v1/alerts/{{alertId}}",
+            "description": "Run Analyze Transaction or List Alerts first to populate alertId."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaction Aggregation",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          { "key": "username", "value": "{{aggregationUsername}}", "type": "string" },
+          { "key": "password", "value": "{{apiPassword}}", "type": "string" }
+        ]
+      },
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "auth": { "type": "noauth" }, "url": "{{aggregationBaseUrl}}/actuator/health" }
+        },
+        {
+          "name": "Sync Mock Transactions",
+          "request": { "method": "POST", "url": "{{aggregationBaseUrl}}/api/v1/sync" }
+        },
+        {
+          "name": "List Transactions",
+          "request": { "method": "GET", "url": "{{aggregationBaseUrl}}/api/v1/transactions?customerId={{customerId}}&page=0&size=20" }
+        },
+        {
+          "name": "Get Aggregations",
+          "request": {
+            "method": "GET",
+            "url": "{{aggregationBaseUrl}}/api/v1/aggregations?customerId={{customerId}}&from=2000-01-01T00%3A00%3A00Z&to=2099-01-01T00%3A00%3A00Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Secure Statement Delivery",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          { "key": "username", "value": "{{statementUsername}}", "type": "string" },
+          { "key": "password", "value": "{{apiPassword}}", "type": "string" }
+        ]
+      },
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "auth": { "type": "noauth" }, "url": "{{statementBaseUrl}}/actuator/health" }
+        },
+        {
+          "name": "Upload Statement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('statementId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{statementBaseUrl}}/api/v1/statements",
+            "description": "Select a local PDF in the file form field before sending.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "customerId", "value": "{{customerId}}", "type": "text" },
+                { "key": "accountId", "value": "{{accountId}}", "type": "text" },
+                { "key": "period", "value": "2026-11", "type": "text" },
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Statements",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const result = pm.response.json();",
+                  "  if (result.length) pm.collectionVariables.set('statementId', result[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{statementBaseUrl}}/api/v1/statements?customerId={{customerId}}" }
+        },
+        {
+          "name": "Create Download Link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('downloadUrl', pm.response.json().downloadUrl);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{statementBaseUrl}}/api/v1/statements/{{statementId}}/links",
+            "description": "Upload or list statements first. The saved download link expires after 300 seconds.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expiresInSeconds\": 300\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Download Statement",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "url": "{{statementBaseUrl}}{{downloadUrl}}",
+            "description": "Create a download link first, then use Send and Download to save the PDF."
+          }
+        }
+      ]
+    }
+  ]
+}

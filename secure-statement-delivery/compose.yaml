@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8082:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/statements
+      SPRING_DATASOURCE_USERNAME: statements
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-local-db-password}
+      API_USERNAME: ${API_USERNAME:-statement-api}
+      API_PASSWORD: ${API_PASSWORD:-local-api-password}
+      STATEMENT_STORAGE_DIRECTORY: /data/statements
+      STATEMENT_SIGNING_SECRET: ${STATEMENT_SIGNING_SECRET:-local-development-signing-secret-change-before-deploy}
+    volumes:
+      - statement-files:/data/statements
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: statements
+      POSTGRES_USER: statements
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-db-password}
+    volumes:
+      - statement-database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U statements -d statements"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  statement-files:
+  statement-database:
