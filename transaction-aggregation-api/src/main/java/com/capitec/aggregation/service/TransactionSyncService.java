@@ -1,6 +1,6 @@
 package com.capitec.aggregation.service;
 
-import com.capitec.aggregation.api.SyncResponse;
+import com.capitec.aggregation.dto.SyncResponse;
 import com.capitec.aggregation.domain.TransactionRecord;
 import com.capitec.aggregation.repository.TransactionRepository;
 import com.capitec.aggregation.source.SourceTransaction;

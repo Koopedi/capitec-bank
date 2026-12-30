@@ -1,5 +1,7 @@
-package com.capitec.fraud.api;
+package com.capitec.fraud.controller;
 
+import com.capitec.fraud.dto.AnalyzeTransactionRequest;
+import com.capitec.fraud.dto.TransactionAnalysisResponse;
 import com.capitec.fraud.service.TransactionAnalysisService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;

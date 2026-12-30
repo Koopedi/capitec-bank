@@ -1,6 +1,8 @@
-package com.capitec.statement.api;
+package com.capitec.statement.controller;
 
-import com.capitec.statement.domain.StatementRecord;
+import com.capitec.statement.dto.CreateDownloadLinkRequest;
+import com.capitec.statement.dto.DownloadLinkResponse;
+import com.capitec.statement.dto.StatementResponse;
 import com.capitec.statement.service.StatementService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;

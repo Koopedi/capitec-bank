@@ -1,8 +1,8 @@
 package com.capitec.fraud.service;
 
-import com.capitec.fraud.api.AnalyzeTransactionRequest;
-import com.capitec.fraud.api.AlertResponse;
-import com.capitec.fraud.api.TransactionAnalysisResponse;
+import com.capitec.fraud.dto.AnalyzeTransactionRequest;
+import com.capitec.fraud.dto.AlertResponse;
+import com.capitec.fraud.dto.TransactionAnalysisResponse;
 import com.capitec.fraud.domain.FraudAlert;
 import com.capitec.fraud.domain.TransactionRecord;
 import com.capitec.fraud.repository.FraudAlertRepository;

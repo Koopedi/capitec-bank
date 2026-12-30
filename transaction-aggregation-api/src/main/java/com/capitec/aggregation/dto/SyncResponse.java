@@ -1,4 +1,4 @@
-package com.capitec.aggregation.api;
+package com.capitec.aggregation.dto;
 
 import java.time.Instant;
 import java.util.Map;

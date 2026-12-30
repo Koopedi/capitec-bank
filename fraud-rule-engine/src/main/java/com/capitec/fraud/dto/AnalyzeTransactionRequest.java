@@ -1,4 +1,4 @@
-package com.capitec.fraud.api;
+package com.capitec.fraud.dto;
 
 import com.capitec.fraud.domain.TransactionCategory;
 import jakarta.validation.constraints.DecimalMin;

@@ -1,4 +1,4 @@
-package com.capitec.statement.api;
+package com.capitec.statement.dto;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

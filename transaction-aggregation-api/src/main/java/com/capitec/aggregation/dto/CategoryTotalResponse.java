@@ -1,4 +1,4 @@
-package com.capitec.aggregation.api;
+package com.capitec.aggregation.dto;
 
 import com.capitec.aggregation.domain.TransactionCategory;
 import java.math.BigDecimal;

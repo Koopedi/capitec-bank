@@ -1,4 +1,4 @@
-package com.capitec.statement.api;
+package com.capitec.statement.dto;
 
 import java.time.Instant;
 

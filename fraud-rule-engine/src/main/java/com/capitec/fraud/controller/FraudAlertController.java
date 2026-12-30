@@ -1,5 +1,6 @@
-package com.capitec.fraud.api;
+package com.capitec.fraud.controller;
 
+import com.capitec.fraud.dto.AlertResponse;
 import com.capitec.fraud.domain.AlertSeverity;
 import com.capitec.fraud.domain.FraudAlert;
 import com.capitec.fraud.domain.TransactionRecord;

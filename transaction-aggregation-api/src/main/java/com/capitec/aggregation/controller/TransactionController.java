@@ -1,5 +1,8 @@
-package com.capitec.aggregation.api;
+package com.capitec.aggregation.controller;
 
+import com.capitec.aggregation.dto.CategoryTotalResponse;
+import com.capitec.aggregation.dto.SyncResponse;
+import com.capitec.aggregation.dto.TransactionResponse;
 import com.capitec.aggregation.domain.TransactionCategory;
 import com.capitec.aggregation.repository.TransactionRepository;
 import com.capitec.aggregation.service.TransactionSyncService;

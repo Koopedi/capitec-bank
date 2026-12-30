@@ -1,4 +1,4 @@
-package com.capitec.fraud.api;
+package com.capitec.fraud.dto;
 
 import java.util.List;
 import java.util.UUID;

@@ -3,7 +3,7 @@ package com.capitec.statement.service;
 import static com.capitec.statement.service.StatementExceptions.InvalidStatementException;
 import static com.capitec.statement.service.StatementExceptions.StatementTooLargeException;
 
-import com.capitec.statement.api.DownloadLinkResponse;
+import com.capitec.statement.dto.DownloadLinkResponse;
 import com.capitec.statement.domain.StatementRecord;
 import com.capitec.statement.repository.StatementRepository;
 import com.capitec.statement.storage.StatementFileStore;
